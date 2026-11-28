@@ -102,7 +102,12 @@
         },
         {
             "type": "terminal",
-            "key": "└ ╰  Term   ",
+            "key": "│ ├  Term   ",
+            "keyColor": "blue"
+        },
+        {
+            "type": "terminalfont",
+            "key": "└ ╰  Font   ",
             "keyColor": "blue"
         },
         {
