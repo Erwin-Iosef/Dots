@@ -6,7 +6,11 @@ alias startw=startplasma-wayland
 alias logoff='sudo pkill -u $USER'
 alias yay=paru
 alias neofetch=fastfetch
-EDITOR=vim
+export EDITOR=vim
+export TAILSPIN_THEME=/etc/tspin.conf
+
+#Bell sound for sudo
+alias sudo='sudo -B'
 
 # If not running interactively, don't do anything
 [[ $- != *i* ]] && return
@@ -33,7 +37,7 @@ fi
 command_not_found_handle() {
   local pkg=$(pacman -Fq "$1")
 
-  if [[ -z "$pkg" ]]; then
+  if [[ $1 =~ ^- || -z "$pkg" ]]; then
           printf "bash: command not found: %s\n" "$1"
   else
           printf  "\"%s\" may be found in the following package(s):\n\t%s\n" "$1" "$pkg"
